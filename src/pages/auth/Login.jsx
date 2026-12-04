@@ -34,28 +34,43 @@ function Login() {
         password,
       });
 
-      const role = result.data?.role;
+      // Get user role from backend response
+      const role = result.data?.role?.toLowerCase();
 
       // Redirect according to user role
       switch (role) {
-        case "Customer":
-          navigate("/customer/dashboard", { replace: true });
+        case "customer":
+          navigate("/customer/dashboard", {
+            replace: true,
+          });
           break;
 
-        case "Provider":
-          navigate("/provider/dashboard", { replace: true });
+        case "provider":
+          navigate("/provider/dashboard", {
+            replace: true,
+          });
           break;
 
-        case "Admin":
-          navigate("/admin/dashboard", { replace: true });
+        case "admin":
+        case "superadmin":
+          navigate("/admin/dashboard", {
+            replace: true,
+          });
           break;
 
         default:
+          // Clear invalid authentication data
+          localStorage.removeItem("token");
+          localStorage.removeItem("role");
+          localStorage.removeItem("fullName");
+
           setError("Your account role is not recognized.");
       }
 
     } catch (err) {
-      setError(err.message || "Login failed. Please try again.");
+      setError(
+        err.message || "Login failed. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -99,14 +114,24 @@ function Login() {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-label={
+                showPassword ? "Hide password" : "Show password"
+              }
             >
-              {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+              {showPassword ? (
+                <EyeOff size={19} />
+              ) : (
+                <Eye size={19} />
+              )}
             </button>
           </div>
         </div>
 
-        {error && <p className="auth-error">{error}</p>}
+        {error && (
+          <p className="auth-error">
+            {error}
+          </p>
+        )}
 
         <button
           type="submit"

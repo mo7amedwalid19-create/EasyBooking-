@@ -23,6 +23,7 @@ function Register() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // Handle input changes
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -30,6 +31,7 @@ function Register() {
     });
   };
 
+  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -48,7 +50,11 @@ function Register() {
     }
 
     // Validate email
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+    if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
+        formData.email.trim()
+      )
+    ) {
       setError("Please enter a valid email.");
       return;
     }
@@ -72,13 +78,15 @@ function Register() {
     }
 
     // Convert frontend role to backend role
-    const apiRole = role === "customer" ? "Customer" : "Provider";
+    const apiRole =
+      role === "customer" ? "Customer" : "Provider";
 
-    // Backend RegisterRequest fields
+    // Prepare data according to Backend RegisterRequest
     const userData = {
       fullName: formData.name.trim(),
       email: formData.email.trim(),
       password: formData.password,
+      confirmPassword: formData.confirmPassword,
       role: apiRole,
     };
 
@@ -87,7 +95,9 @@ function Register() {
 
       const result = await register(userData);
 
-      setSuccess(result.message || "Account created successfully!");
+      setSuccess(
+        result.message || "Account created successfully!"
+      );
 
       // Clear form after successful registration
       setFormData({
@@ -100,7 +110,9 @@ function Register() {
       });
 
     } catch (err) {
-      setError(err.message || "Registration failed. Please try again.");
+      setError(
+        err.message || "Registration failed. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -159,6 +171,7 @@ function Register() {
           <div className="form-group">
             <label>Business Name</label>
             <input
+              type="text"
               name="businessName"
               placeholder="Enter business name"
               value={formData.businessName}
