@@ -24,6 +24,16 @@ public class Program
     public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+        builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy
+            .WithOrigins("http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
 
         // 1. Database configuration
         builder.Services.AddDbContext<AppDbContext>(options =>
@@ -36,9 +46,10 @@ public class Program
         builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
         {
             options.Password.RequireDigit = true;
-            options.Password.RequiredLength = 6;
-            options.Password.RequireNonAlphanumeric = false;
-            options.Password.RequireUppercase = false;
+options.Password.RequiredLength = 6;
+options.Password.RequireNonAlphanumeric = false;
+options.Password.RequireUppercase = false;
+options.Password.RequireLowercase = false;
 
             options.User.RequireUniqueEmail = true;
 
@@ -110,13 +121,15 @@ public class Program
             });
 
         var app = builder.Build();
+        app.UseCors("AllowFrontend");
+
 
         // 6. Seed roles on startup
         await IdentitySeeder.SeedRolesAsync(app.Services);
 
         // (ملاحظة: تم حذف Swagger نهائياً من هنا لإنك هتشتغل بـ Postman)
 
-        app.UseHttpsRedirection();
+       
 
         app.UseAuthentication();
         app.UseAuthorization();

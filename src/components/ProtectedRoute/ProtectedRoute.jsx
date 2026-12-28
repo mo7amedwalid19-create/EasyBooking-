@@ -1,17 +1,18 @@
-import { Navigate, Outlet } from "react-router-dom";
 
+import { Navigate, Outlet, useOutletContext } from "react-router-dom";
 
 function ProtectedRoute({ allowedRoles }) {
+  const outletContext = useOutletContext();
+
   const token = localStorage.getItem("token");
-  const role = localStorage.getItem("role")?.toLowerCase();
+  const role = localStorage.getItem("role")?.trim().toLowerCase();
 
   if (!token) {
     return <Navigate to="/login" replace />;
   }
 
   // Backend uses SuperAdmin for the Admin role
-  const normalizedRole =
-    role === "superadmin" ? "admin" : role;
+  const normalizedRole = role === "superadmin" ? "admin" : role;
 
   if (!allowedRoles.includes(normalizedRole)) {
     switch (normalizedRole) {
@@ -26,7 +27,7 @@ function ProtectedRoute({ allowedRoles }) {
     }
   }
 
-  return <Outlet />;
+  return <Outlet context={outletContext} />;
 }
 
 export default ProtectedRoute;

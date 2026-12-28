@@ -33,6 +33,12 @@ function Login() {
         email: email.trim(),
         password,
       });
+      console.log("Full Login Result:", result);
+console.log("Role from Backend:", result.data?.role);
+console.log("Saved Role:", localStorage.getItem("role"));
+
+
+  console.log("Login response:", result);
 
       // Get user role from backend response
       const role = result.data?.role?.toLowerCase();

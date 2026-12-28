@@ -1,0 +1,162 @@
+
+/* Main Layout */
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+}
+
+/* Navbar */
+
+
+.main-navbar{
+
+  width: 100%;
+  min-height: 75px;
+  padding: 15px 6%;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  position: relative;
+  z-index: 1000;
+}
+
+.main-navbar h2 {
+  color: #6f42c1;
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.main-navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.main-navbar nav a {
+  text-decoration: none;
+  color: #333;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.main-navbar nav a:hover {
+  color: #6f42c1;
+}
+
+/* Hamburger Button */
+.main-menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #6f42c1;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Footer */
+.footer {
+  padding: 22px 15px;
+  background: #29213d;
+  color: #ffffff;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Tablet and Mobile */
+@media (max-width: 768px) {
+  .main-navbar {
+    min-height: 70px;
+    padding: 15px 5%;
+    flex-wrap: wrap;
+  }
+
+  .main-navbar h2 {
+    font-size: 22px;
+  }
+
+  .main-menu-toggle {
+    display: block;
+  }
+
+  .main-navbar nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-top: 15px;
+  }
+
+  .main-navbar nav.open {
+    display: flex;
+  }
+
+  .main-navbar nav a {
+    padding: 14px 10px;
+    border-top: 1px solid #eee;
+  }
+
+  .main-navbar nav a:hover {
+    background: #f8f5ff;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-navbar h2 {
+    font-size: 20px;
+  }
+
+  .footer p {
+    font-size: 12px;
+  }
+}
+
+/* Logout Button */
+.main-nav-logout {
+  background: #6f42c1;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.main-nav-logout:hover {
+  background: #5933a5;
+}
+
+/* Mobile Logout */
+@media (max-width: 768px) {
+  .main-nav-logout {
+    width: 100%;
+    padding: 14px 10px;
+    border-radius: 0;
+    text-align: left;
+    background: transparent;
+    color: #333333;
+    border-top: 1px solid #eee;
+  }
+
+  .main-nav-logout:hover {
+    background: #f8f5ff;
+    color: #6f42c1;
+  }
+}

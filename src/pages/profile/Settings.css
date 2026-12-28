@@ -1,0 +1,207 @@
+
+.settings-page {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 25px 40px;
+  box-sizing: border-box;
+}
+
+.settings-heading {
+  margin-bottom: 30px;
+}
+
+.settings-heading h1 {
+  color: #29213b;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.settings-heading p {
+  color: #888;
+  font-size: 14px;
+}
+
+.settings-card {
+  max-width: 850px;
+  background: #fff;
+  padding: 25px 30px;
+  margin-bottom: 22px;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.04);
+}
+
+.settings-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #f0edf5;
+}
+
+.settings-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #f0eafa;
+  color: #6f42c1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-card-heading h2 {
+  color: #29213b;
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.settings-card-heading p {
+  color: #999;
+  font-size: 12px;
+}
+
+.settings-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px 0;
+  border-bottom: 1px solid #f4f1f7;
+}
+
+.settings-option:last-child {
+  border-bottom: none;
+  padding-bottom: 5px;
+}
+
+.settings-option h3 {
+  color: #383044;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.settings-option p {
+  color: #999;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Toggle inputs */
+
+.settings-option input[type="checkbox"] {
+  width: 42px;
+  height: 22px;
+  flex-shrink: 0;
+  accent-color: #6f42c1;
+  cursor: pointer;
+}
+
+.privacy-option select {
+  padding: 10px 14px;
+  border: 1px solid #e5e1ec;
+  border-radius: 8px;
+  color: #444;
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.privacy-option select:focus {
+  border-color: #6f42c1;
+}
+
+.settings-secondary-btn {
+  padding: 10px 16px;
+  border: 1px solid #6f42c1;
+  border-radius: 8px;
+  background: #fff;
+  color: #6f42c1;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+
+.settings-secondary-btn:hover {
+  background: #f5f0fc;
+}
+
+.settings-save-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 25px;
+  background: #6f42c1;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.settings-save-btn:hover {
+  background: #5932a0;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .settings-page {
+    margin: 25px auto;
+    padding: 0 16px 30px;
+  }
+
+  .settings-heading h1 {
+    font-size: 24px;
+  }
+
+  .settings-card {
+    padding: 22px 18px;
+  }
+
+  .settings-option {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .settings-card {
+    padding: 20px 15px;
+  }
+
+  .settings-card-heading h2 {
+    font-size: 15px;
+  }
+
+  .settings-option h3 {
+    font-size: 13px;
+  }
+
+  .settings-option p {
+    font-size: 11px;
+  }
+
+  .settings-secondary-btn {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .privacy-option {
+    flex-direction: column;
+  }
+
+  .privacy-option select {
+    width: 100%;
+  }
+
+  .settings-save-btn {
+    width: 100%;
+  }
+}

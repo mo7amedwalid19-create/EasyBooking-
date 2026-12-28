@@ -1,5 +1,5 @@
 
-const BASE_URL = "https://localhost:7076";
+const BASE_URL = "http://localhost:5103";
 
 // Register
 export const register = async (userData) => {
@@ -11,10 +11,17 @@ export const register = async (userData) => {
     body: JSON.stringify(userData),
   });
 
-  const result = await response.json();
+  const result = await response.json().catch(() => ({}));
+
+  console.log("Register Status:", response.status);
+  console.log("Register Response:", result);
 
   if (!response.ok) {
-    throw new Error(result.message || "Registration failed");
+    throw new Error(
+      result.message ||
+      JSON.stringify(result) ||
+      `Registration failed (${response.status})`
+    );
   }
 
   return result;
@@ -30,8 +37,11 @@ export const login = async (credentials) => {
     body: JSON.stringify(credentials),
   });
 
+  console.log("Response Status:", response.status);
+console.log("Response OK:", response.ok);
   const result = await response.json();
 
+  console.log("Backend Login Result:", result);
   if (!response.ok) {
     throw new Error(result.message || "Login failed");
   }

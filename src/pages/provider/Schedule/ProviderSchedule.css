@@ -1,0 +1,469 @@
+
+/* ================================
+   Provider Schedule
+================================ */
+
+.provider-dashboard {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #f8f7fc;
+  overflow-x: hidden;
+}
+
+.provider-main {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 25px 30px;
+  box-sizing: border-box;
+}
+
+/* Topbar */
+
+.provider-topbar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.provider-topbar h2 {
+  color: #29243a;
+  font-size: 22px;
+  margin: 0;
+}
+
+.provider-topbar span {
+  color: #89849a;
+  font-size: 14px;
+}
+
+.provider-mobile-menu {
+  display: none;
+  border: none;
+  background: #fff;
+  color: #6f42c1;
+  padding: 9px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Content */
+
+.schedule-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.schedule-heading {
+  margin-bottom: 25px;
+}
+
+.schedule-heading h1 {
+  color: #29243a;
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.schedule-heading p {
+  color: #89849a;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Date Navigation */
+
+.schedule-date-navigation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 15px rgba(30, 20, 60, 0.04);
+}
+
+.schedule-date-navigation h3 {
+  color: #302b40;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.schedule-date-navigation button {
+  border: 1px solid #eeeaf5;
+  background: #fff;
+  color: #6f42c1;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.schedule-date-navigation button:hover {
+  background: #6f42c1;
+  color: #fff;
+}
+
+.schedule-date-navigation .schedule-today-btn {
+  width: auto;
+  padding: 0 17px;
+  font-weight: 600;
+}
+
+/* Summary */
+
+.schedule-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.schedule-summary > div {
+  background: #fff;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px rgba(30, 20, 60, 0.04);
+}
+
+.schedule-summary span {
+  color: #89849a;
+  font-size: 13px;
+}
+
+.schedule-summary h2 {
+  color: #6f42c1;
+  font-size: 28px;
+  margin: 10px 0 0;
+}
+
+/* Appointments */
+
+.schedule-appointments {
+  background: #fff;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 3px 15px rgba(30, 20, 60, 0.04);
+}
+
+.schedule-appointments > h2 {
+  color: #302b40;
+  font-size: 19px;
+  margin: 0 0 22px;
+}
+
+.schedule-empty {
+  text-align: center;
+  padding: 55px 15px;
+  color: #9b95aa;
+}
+
+.schedule-empty svg {
+  color: #b8a3df;
+  margin-bottom: 15px;
+}
+
+.schedule-empty h3 {
+  color: #40394f;
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.schedule-empty p {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Appointment Card */
+
+.schedule-appointment-card {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid #f0edf5;
+}
+
+.schedule-appointment-time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6f42c1;
+  font-size: 14px;
+}
+
+.schedule-appointment-info h3 {
+  color: #302b40;
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.schedule-appointment-info p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #89849a;
+  font-size: 13px;
+  margin: 0;
+}
+
+.schedule-status {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #fff4df;
+  color: #c58b25;
+}
+
+.schedule-status.confirmed {
+  background: #e7f8ef;
+  color: #24965a;
+}
+
+.schedule-status.cancelled {
+  background: #fdeaea;
+  color: #d44d4d;
+}
+
+.schedule-appointment-card > button {
+  border: none;
+  background: #f1ebfb;
+  color: #6f42c1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.schedule-appointment-card > button:hover {
+  background: #6f42c1;
+  color: #fff;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .provider-main {
+    padding: 22px 20px;
+  }
+
+  .schedule-appointment-card {
+    grid-template-columns: 100px minmax(0, 1fr) auto;
+  }
+
+  .schedule-appointment-card > button {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 768px) {
+  .provider-main {
+    width: 100%;
+    padding: 22px 18px;
+  }
+
+  .provider-mobile-menu {
+    display: flex;
+  }
+
+  .provider-topbar {
+    margin-bottom: 25px;
+  }
+
+  .schedule-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .schedule-appointment-card {
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+  }
+
+  .schedule-appointment-info {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .schedule-appointment-card > button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 520px) {
+  .provider-main {
+    padding: 17px 13px;
+  }
+
+  .provider-topbar h2 {
+    font-size: 18px;
+  }
+
+  .provider-topbar span {
+    width: 100%;
+    padding-left: 45px;
+  }
+
+  .schedule-heading h1 {
+    font-size: 23px;
+  }
+
+  .schedule-date-navigation {
+    padding: 12px;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .schedule-date-navigation h3 {
+    font-size: 13px;
+  }
+
+  .schedule-date-navigation button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .schedule-date-navigation .schedule-today-btn {
+    padding: 0 12px;
+  }
+
+  .schedule-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .schedule-summary > div {
+    padding: 17px;
+  }
+
+  .schedule-appointments {
+    padding: 17px;
+  }
+
+  .schedule-appointment-card {
+    gap: 12px;
+  }
+}
+
+/* ================================
+   Provider Sidebar Design Fix
+================================ */
+
+.provider-sidebar {
+  width: 260px;
+  min-width: 260px;
+  min-height: 100vh;
+  background: #fff;
+  border-right: 1px solid #eeeaf5;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+.provider-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 55px;
+  color: #6f42c1;
+}
+
+.provider-brand h2 {
+  font-size: 20px;
+  color: #302b40;
+  margin: 0;
+  font-weight: 700;
+}
+
+.provider-menu-label {
+  color: #aaa3b5;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0 0 15px 10px;
+}
+
+.provider-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.provider-nav button,
+.provider-logout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #777187;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.provider-nav button:hover,
+.provider-nav button.active {
+  background: #f1ebfb;
+  color: #6f42c1;
+}
+
+.provider-logout {
+  margin-top: auto;
+  color: #e05252;
+}
+
+.provider-logout:hover {
+  background: #fff0f0;
+}
+
+/* Mobile Sidebar */
+
+@media (max-width: 768px) {
+  .provider-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 260px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+  }
+
+  .provider-sidebar.provider-sidebar-open {
+    transform: translateX(0);
+  }
+
+  .provider-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 18, 40, 0.4);
+    z-index: 99;
+  }
+}

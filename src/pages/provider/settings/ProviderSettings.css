@@ -1,0 +1,314 @@
+
+/* ================================
+   Provider Settings
+================================ */
+
+.provider-dashboard {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #f8f7fc;
+  overflow-x: hidden;
+}
+
+.provider-main {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 25px 30px;
+  box-sizing: border-box;
+}
+
+.provider-settings-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* Page Heading */
+
+.settings-page-heading {
+  margin-bottom: 28px;
+}
+
+.settings-page-heading h1 {
+  color: #302b40;
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.settings-page-heading p {
+  color: #89849a;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Settings Card */
+
+.settings-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 18px rgba(30, 20, 60, 0.04);
+}
+
+.settings-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #f0edf5;
+  color: #6f42c1;
+}
+
+.settings-card-heading > svg {
+  flex-shrink: 0;
+  background: #f1ebfb;
+  padding: 10px;
+  box-sizing: content-box;
+  border-radius: 11px;
+}
+
+.settings-card-heading h2 {
+  color: #302b40;
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+
+.settings-card-heading p {
+  color: #9992a6;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Settings Options */
+
+.settings-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #f4f1f7;
+}
+
+.settings-option:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.settings-option h3 {
+  color: #40394f;
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+
+.settings-option p {
+  color: #9992a6;
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Toggle Switch */
+
+.settings-switch {
+  width: 46px;
+  min-width: 46px;
+  height: 25px;
+  padding: 3px;
+  border: none;
+  border-radius: 20px;
+  background: #d9d5df;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.settings-switch span {
+  display: block;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #fff;
+  transition: 0.25s;
+}
+
+.settings-switch.switch-active {
+  background: #6f42c1;
+}
+
+.settings-switch.switch-active span {
+  transform: translateX(21px);
+}
+
+/* Password Form */
+
+.settings-password-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 23px;
+}
+
+.settings-password-field {
+  min-width: 0;
+}
+
+.settings-password-field label {
+  display: block;
+  color: #514b60;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.settings-password-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 47px;
+  padding: 0 13px;
+  border: 1px solid #e9e5f0;
+  border-radius: 9px;
+  background: #fff;
+  transition: 0.2s;
+}
+
+.settings-password-input:focus-within {
+  border-color: #8d69cf;
+  box-shadow: 0 0 0 3px rgba(111, 66, 193, 0.08);
+}
+
+.settings-password-input input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #302b40;
+  font-size: 13px;
+}
+
+.settings-password-input input::placeholder {
+  color: #b0aaba;
+}
+
+.settings-password-input button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #9992a6;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.settings-password-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  align-self: end;
+  min-height: 47px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 9px;
+  background: #6f42c1;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.settings-password-btn:hover,
+.settings-save-btn:hover {
+  background: #5932a5;
+}
+
+/* Save Settings */
+
+.settings-save-section {
+  display: flex;
+  justify-content: flex-end;
+  margin: 25px 0;
+}
+
+.settings-save-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 23px;
+  border: none;
+  border-radius: 9px;
+  background: #6f42c1;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .provider-main {
+    width: 100%;
+    padding: 22px 18px;
+  }
+
+  .settings-password-form {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-password-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .provider-main {
+    padding: 17px 13px;
+  }
+
+  .settings-page-heading h1 {
+    font-size: 23px;
+  }
+
+  .settings-page-heading p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .settings-card {
+    padding: 18px 15px;
+  }
+
+  .settings-card-heading h2 {
+    font-size: 15px;
+  }
+
+  .settings-option {
+    gap: 12px;
+  }
+
+  .settings-option h3 {
+    font-size: 13px;
+  }
+
+  .settings-option p {
+    font-size: 11px;
+  }
+
+  .settings-save-section {
+    display: block;
+  }
+
+  .settings-save-btn {
+    width: 100%;
+  }
+}

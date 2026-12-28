@@ -1,0 +1,133 @@
+
+.booking-details-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: #f8f7fc;
+}
+
+.booking-details-page .back-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #6f42c1;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 25px;
+}
+
+.booking-details-card {
+  max-width: 750px;
+  margin: auto;
+  padding: 35px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.booking-details-card h1 {
+  color: #29213d;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.booking-details-card > p {
+  color: #888;
+  margin-bottom: 30px;
+}
+
+.booking-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.booking-detail-item > svg {
+  color: #6f42c1;
+  width: 22px;
+  height: 22px;
+}
+
+.booking-detail-item span,
+.booking-detail-status span {
+  display: block;
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.booking-detail-item h3 {
+  color: #29213d;
+  font-size: 16px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.booking-detail-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+  padding: 18px;
+  background: #f4efff;
+  border-radius: 12px;
+}
+
+.booking-detail-status strong {
+  color: #6f42c1;
+  text-transform: capitalize;
+}
+
+.booking-details-empty {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.booking-details-empty button {
+  background: #6f42c1;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .booking-details-card {
+    padding: 22px;
+  }
+
+  .booking-details-card h1 {
+    font-size: 23px;
+  }
+}
+
+.reschedule-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px 20px;
+  background: #6f42c1;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.reschedule-btn:hover {
+  background: #5833a0;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .reschedule-btn {
+    padding: 12px;
+    font-size: 14px;
+  }
+}

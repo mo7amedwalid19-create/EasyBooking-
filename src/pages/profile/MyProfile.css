@@ -1,0 +1,150 @@
+
+.profile-page {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 25px 40px;
+  box-sizing: border-box;
+}
+
+.profile-heading {
+  margin-bottom: 30px;
+}
+
+.profile-heading h1 {
+  color: #29213b;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.profile-heading p {
+  color: #888;
+  font-size: 14px;
+}
+
+.profile-card {
+  background: #fff;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+  max-width: 850px;
+}
+
+.profile-avatar {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #f0eafa;
+  color: #6f42c1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.profile-card > h2 {
+  color: #29213b;
+  font-size: 21px;
+  margin-bottom: 5px;
+}
+
+.profile-card > p {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.profile-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.profile-field label {
+  display: block;
+  color: #444;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.profile-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  height: 48px;
+  border: 1px solid #e5e1ec;
+  border-radius: 9px;
+  color: #8d7ba9;
+  transition: 0.3s;
+}
+
+.profile-input:focus-within {
+  border-color: #6f42c1;
+  box-shadow: 0 0 0 3px rgba(111, 66, 193, 0.1);
+}
+
+.profile-input input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #333;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.profile-save-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 28px;
+  padding: 13px 25px;
+  background: #6f42c1;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.profile-save-btn:hover {
+  background: #5932a0;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .profile-page {
+    margin: 25px auto;
+    padding: 0 16px 30px;
+  }
+
+  .profile-card {
+    padding: 25px 20px;
+  }
+
+  .profile-form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .profile-heading h1 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 380px) {
+  .profile-card {
+    padding: 20px 15px;
+  }
+
+  .profile-save-btn {
+    width: 100%;
+  }
+}

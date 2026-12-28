@@ -1,13 +1,16 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { UserRound, Store } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { UserRound, Store, ShieldCheck } from "lucide-react";
 
 import AuthLayout from "../../components/auth/AuthLayout";
 import { register } from "../../services/authService";
 import "./Auth.css";
 
+
+
 function Register() {
+  const navigate = useNavigate();
   const [role, setRole] = useState("customer");
 
   const [formData, setFormData] = useState({
@@ -82,13 +85,12 @@ function Register() {
       role === "customer" ? "Customer" : "Provider";
 
     // Prepare data according to Backend RegisterRequest
-    const userData = {
-      fullName: formData.name.trim(),
-      email: formData.email.trim(),
-      password: formData.password,
-      confirmPassword: formData.confirmPassword,
-      role: apiRole,
-    };
+   const userData = {
+  fullName: formData.name.trim(),
+  email: formData.email.trim(),
+  password: formData.password,
+  role: apiRole,
+};
 
     try {
       setLoading(true);
@@ -164,6 +166,24 @@ function Register() {
             <Store size={21} />
             <span>Business</span>
           </button>
+
+          <button
+  type="button"
+  className={
+    role === "admin"
+      ? "role-card selected"
+      : "role-card"
+  }
+  onClick={() => {
+    setRole("admin");
+    setError("");
+    setSuccess("");
+    navigate("/admin-preview");
+  }}
+>
+  <ShieldCheck size={21} />
+  <span>Admin</span>
+</button>
 
         </div>
 

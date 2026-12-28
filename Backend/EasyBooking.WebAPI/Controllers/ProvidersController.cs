@@ -37,8 +37,16 @@ public class ProvidersController : ControllerBase
             return BadRequest(new { success = false, message = result.Message });
         }
 
-        return CreatedAtAction(nameof(GetMyProfile), new { success = true, message = result.Message, data = result.Data });
+return CreatedAtAction(
+    nameof(GetMyProfile),
+    null,
+    new
+    {
+        success = true,
+        message = result.Message,
+        data = result.Data
     }
+);    }
 
     [HttpGet("profile/me")]
     public async Task<IActionResult> GetMyProfile(CancellationToken cancellationToken)

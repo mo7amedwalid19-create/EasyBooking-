@@ -1,0 +1,129 @@
+
+.reschedule-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: #f8f7fc;
+}
+
+.reschedule-page > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #6f42c1;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 25px;
+}
+
+.reschedule-card {
+  max-width: 650px;
+  margin: auto;
+  padding: 35px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.reschedule-card h1 {
+  color: #29213d;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.reschedule-card > p {
+  color: #888;
+  margin-bottom: 20px;
+}
+
+.reschedule-card h3 {
+  color: #6f42c1;
+  margin-top: 25px;
+}
+
+.reschedule-card form {
+  margin-top: 30px;
+}
+
+.reschedule-card label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #29213d;
+  font-weight: 600;
+  margin: 20px 0 10px;
+}
+
+.reschedule-card label svg {
+  color: #6f42c1;
+}
+
+.reschedule-card input[type="date"] {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  font-size: 15px;
+  outline: none;
+}
+
+.reschedule-card input[type="date"]:focus {
+  border-color: #6f42c1;
+}
+
+.reschedule-time-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.reschedule-time-slots button {
+  padding: 12px 8px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #444;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.reschedule-time-slots button:hover,
+.reschedule-time-slots button.selected {
+  background: #6f42c1;
+  color: #fff;
+  border-color: #6f42c1;
+}
+
+.reschedule-card form > button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  margin-top: 30px;
+  border: none;
+  border-radius: 9px;
+  background: #6f42c1;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.reschedule-card form > button[type="submit"]:hover {
+  background: #5833a0;
+}
+
+@media (max-width: 600px) {
+  .reschedule-card {
+    padding: 22px;
+  }
+
+  .reschedule-card h1 {
+    font-size: 23px;
+  }
+
+  .reschedule-time-slots {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
