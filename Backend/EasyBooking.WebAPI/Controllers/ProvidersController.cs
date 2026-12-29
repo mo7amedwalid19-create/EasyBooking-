@@ -41,6 +41,7 @@ public class ProvidersController : ControllerBase
     }
 
     [HttpGet("profile/me")]
+
     public async Task<IActionResult> GetMyProfile(CancellationToken cancellationToken)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);

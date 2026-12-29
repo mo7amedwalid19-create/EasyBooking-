@@ -18,4 +18,6 @@ public class ServiceProviderProfile
 
     // Navigation property  
     public AppUser? User { get; set; }
+    public ICollection<ServiceOffering> ServiceOfferings { get; set; } = new List<ServiceOffering>();
+    public ICollection<Booking> ProviderBookings { get; set; } = new List<Booking>();
 }

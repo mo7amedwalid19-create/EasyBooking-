@@ -15,7 +15,7 @@ public class AppUserConfiguration : IEntityTypeConfiguration<AppUser>
         // 1-to-1: AppUser <-> ProviderProfile
         builder.HasOne(u => u.ProviderProfile)
             .WithOne(p => p.User)
-            .HasForeignKey<ProviderProfile>(p => p.UserId)
+            .HasForeignKey<ServiceProviderProfile>(p => p.UserId)
             .OnDelete(DeleteBehavior.Cascade);
     }
 }

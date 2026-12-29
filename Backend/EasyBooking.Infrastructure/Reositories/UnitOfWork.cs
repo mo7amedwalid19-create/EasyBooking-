@@ -1,6 +1,9 @@
-﻿using System.Collections;
-using EasyBooking.Infrastructure.Data;
+﻿using EasyBooking.Infrastructure.Data;
 using EasyBooking.Services.Interfaces.Repository;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
+using System.Collections;
+using System.Data;
 
 namespace EasyBooking.Infrastructure.Repositories;
 
@@ -13,7 +16,10 @@ public class UnitOfWork : IUnitOfWork
     {
         _context = context;
     }
-
+    public async Task<IDbContextTransaction> BeginTransactionAsync(IsolationLevel isolationLevel = IsolationLevel.ReadCommitted, CancellationToken cancellationToken = default)
+    {
+        return await _context.Database.BeginTransactionAsync(isolationLevel, cancellationToken);
+    }
     public IGenericRepository<T> Repository<T>() where T : class
     {
         _repositories ??= new Hashtable();

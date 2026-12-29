@@ -1,11 +1,10 @@
 ﻿using EasyBooking.Core.Entities;
 using EasyBooking.Core.Enums;
 using EasyBooking.Infrastructure.Data;
+using EasyBooking.Infrastructure.Reositories;
 using EasyBooking.Infrastructure.Repositories;
 using EasyBooking.Infrastructure.Services;
 using EasyBooking.Infrastructure.Services.Configuration;
- 
-using EasyBooking.Services.Interfaces;
 using EasyBooking.Services.Interfaces.Repository;
 using EasyBooking.Services.Interfaces.Services;
 using EasyBooking.Services.Services;
@@ -100,6 +99,16 @@ public class Program
         builder.Services.AddScoped<ITokenService, TokenService>();
         builder.Services.AddScoped<IAuthService, AuthService>();
         builder.Services.AddScoped<IProviderService, ProviderService>();
+        // Repository Registration
+        builder.Services.AddScoped<IServiceOfferingRepository, ServiceOfferingRepository>();
+
+        // Service Registration
+        builder.Services.AddScoped<IServiceOfferingService, ServiceOfferingService>();
+        builder.Services.AddScoped<IDiscoveryService, DiscoveryService>();
+        builder.Services.AddScoped<IAvailabilityRepository, AvailabilityRepository>();
+        builder.Services.AddScoped<IAvailabilityService, AvailabilityService>();
+        builder.Services.AddScoped<ProviderBaseScheduleService>();
+        builder.Services.AddScoped<IBookingService, BookingService>();
 
 
         // Controllers registration + JSON options to ignore nulls if needed
@@ -122,6 +131,7 @@ public class Program
         app.UseAuthorization();
 
         app.MapControllers();
+        
 
         await app.RunAsync();
     }

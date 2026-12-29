@@ -17,9 +17,14 @@ public class BookingConfiguration : IEntityTypeConfiguration<Booking>
             .HasForeignKey(b => b.CustomerId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne(b => b.ProviderProfile)
-            .WithMany(p => p.ProviderBookings)
-            .HasForeignKey(b => b.ProviderProfileId)
+        builder.HasOne(b => b.ServiceProviderProfile)
+         .WithMany(p => p.ProviderBookings)
+         .HasForeignKey(b => b.ServiceProviderProfileId)
+         .OnDelete(DeleteBehavior.Restrict); // Restrict لتجنب Multiple Cascade Paths في SQL Server
+        builder.HasOne(b => b.ServiceOffering)
+            .WithMany()
+            .HasForeignKey(b => b.ServiceOfferingId)
             .OnDelete(DeleteBehavior.Restrict);
+
     }
 }

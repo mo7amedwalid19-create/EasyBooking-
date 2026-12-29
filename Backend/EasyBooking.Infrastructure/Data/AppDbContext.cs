@@ -12,9 +12,14 @@ public class AppDbContext : IdentityDbContext<AppUser>
     {
     }
 
-    public DbSet<ProviderProfile> ProviderProfiles { get; set; }
+    
     public DbSet<Booking> Bookings { get; set; }
   public  DbSet<ServiceProviderProfile> ServiceProviderProfiles {  get; set; }
+    public DbSet<ServiceOffering> ServiceOfferings { get; set; }
+    public DbSet<ProviderWorkingDay> ProviderWorkingDays => Set<ProviderWorkingDay>();
+    public DbSet<ProviderWorkingHour> ProviderWorkingHours => Set<ProviderWorkingHour>();
+    public DbSet<ServiceCustomDuration> ServiceCustomDurations => Set<ServiceCustomDuration>();
+    public DbSet<ProviderBlockedDay> ProviderBlockedDays => Set<ProviderBlockedDay>();
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);

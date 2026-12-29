@@ -1,0 +1,1110 @@
+{
+  "info": {
+    "_postman_id": "e8d4f1a2-6b3c-4c9a-9f12-112233445566",
+    "name": "EasyBooking - Provider Schedule & Availability",
+    "description": "End-to-end Postman collection for testing Provider Schedule Management (Working Days, Working Hours, Service Custom Durations, Blocked Days) and Public Availability.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://localhost:7076", "type": "string" },
+    { "key": "providerEmail", "value": "provider.schedule.test@easybooking.com", "type": "string" },
+    { "key": "customerEmail", "value": "customer.schedule.test@easybooking.com", "type": "string" },
+    { "key": "providerToken", "value": "", "type": "string" },
+    { "key": "customerToken", "value": "", "type": "string" },
+    { "key": "adminToken", "value": "", "type": "string" },
+    { "key": "profileId", "value": "", "type": "string" },
+    { "key": "serviceId", "value": "", "type": "string" },
+    { "key": "mondayDurationId", "value": "", "type": "string" },
+    { "key": "generalDurationId", "value": "", "type": "string" },
+    { "key": "partialBlockId", "value": "", "type": "string" },
+    { "key": "fullBlockId", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1. Setup (Auth, Profile, Approval, Service)",
+      "item": [
+        {
+          "name": "1.1 Register Provider",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const uniqueEmail = `provider.test.${Date.now()}@easybooking.com`;",
+                  "pm.collectionVariables.set('providerEmail', uniqueEmail);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Dr. Ahmed Ali\",\n  \"email\": \"{{providerEmail}}\",\n  \"password\": \"Password123\",\n  \"role\": \"Provider\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "1.1b Register Customer (for RBAC test)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const uniqueEmail = `customer.test.${Date.now()}@easybooking.com`;",
+                  "pm.collectionVariables.set('customerEmail', uniqueEmail);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Test Customer\",\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"Password123\",\n  \"role\": \"Customer\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "1.2 Login Provider",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('providerToken', json.data.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{providerEmail}}\",\n  \"password\": \"Password123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "1.2b Login Customer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('customerToken', json.data.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"Password123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "1.3 Create Provider Profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('profileId', json.data.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"businessName\": \"Care Clinic\",\n  \"specialty\": \"Dermatology\",\n  \"bio\": \"Skin care specialist\",\n  \"address\": \"Cairo\"\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/profile"
+          }
+        },
+        {
+          "name": "1.4a Login SuperAdmin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('adminToken', json.data.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@easybooking.com\",\n  \"password\": \"Admin@123456\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "1.4b Approve Provider Profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Provider is Approved', () => pm.expect(pm.response.json().data.status).to.eql('Approved'));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approve\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/admin/providers/{{profileId}}/review"
+          }
+        },
+        {
+          "name": "1.5 Create Service Offering",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('serviceId', json.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Consultation\",\n  \"description\": \"General skin consultation\",\n  \"durationMinutes\": 30,\n  \"price\": 300\n}"
+            },
+            "url": "{{baseUrl}}/api/services"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Working Days & Working Hours",
+      "item": [
+        {
+          "name": "2.1 Upsert Weekly Schedule (Bulk)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('3 days saved', () => pm.expect(pm.response.json().data.length).to.eql(3));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"days\": [\n    {\n      \"dayOfWeek\": \"Sunday\",\n      \"isWorkingDay\": true,\n      \"defaultSlotDurationMinutes\": 30,\n      \"workingHours\": [\n        { \"startTime\": \"09:00\", \"endTime\": \"11:00\", \"isActive\": true },\n        { \"startTime\": \"14:00\", \"endTime\": \"16:00\", \"isActive\": true }\n      ]\n    },\n    {\n      \"dayOfWeek\": \"Monday\",\n      \"isWorkingDay\": true,\n      \"startTime\": \"10:00\",\n      \"endTime\": \"12:00\",\n      \"defaultSlotDurationMinutes\": 30\n    },\n    {\n      \"dayOfWeek\": \"Friday\",\n      \"isWorkingDay\": false\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/working-days"
+          }
+        },
+        {
+          "name": "2.2 Upsert Single Working Day (Tuesday)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Day is Tuesday', () => pm.expect(pm.response.json().data.dayName).to.eql('Tuesday'));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isWorkingDay\": true,\n  \"startTime\": \"09:00\",\n  \"endTime\": \"11:00\",\n  \"defaultSlotDurationMinutes\": 30\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/working-days/Tuesday"
+          }
+        },
+        {
+          "name": "2.3 Get Working Days",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('4 days returned', () => pm.expect(pm.response.json().data.length).to.eql(4));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/providers/schedule/working-days"
+          }
+        },
+        {
+          "name": "2.4a [Negative] Overlapping Shifts (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400 Bad Request', () => pm.response.to.have.status(400));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isWorkingDay\": true,\n  \"defaultSlotDurationMinutes\": 30,\n  \"workingHours\": [\n    { \"startTime\": \"09:00\", \"endTime\": \"12:00\", \"isActive\": true },\n    { \"startTime\": \"11:00\", \"endTime\": \"14:00\", \"isActive\": true }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/working-days/Wednesday"
+          }
+        },
+        {
+          "name": "2.4b [Negative] Duplicate Days in Bulk (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400 Bad Request', () => pm.response.to.have.status(400));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"days\": [\n    { \"dayOfWeek\": \"Monday\", \"isWorkingDay\": true, \"startTime\": \"09:00\", \"endTime\": \"11:00\", \"defaultSlotDurationMinutes\": 30 },\n    { \"dayOfWeek\": \"Monday\", \"isWorkingDay\": true, \"startTime\": \"12:00\", \"endTime\": \"14:00\", \"defaultSlotDurationMinutes\": 30 }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/working-days"
+          }
+        },
+        {
+          "name": "2.4c [Negative] StartTime >= EndTime (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400 Bad Request', () => pm.response.to.have.status(400));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isWorkingDay\": true,\n  \"startTime\": \"14:00\",\n  \"endTime\": \"12:00\",\n  \"defaultSlotDurationMinutes\": 30\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/working-days/Wednesday"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Service Custom Durations",
+      "item": [
+        {
+          "name": "3.1 Create Custom Duration (Monday = 60)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('mondayDurationId', json.data.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serviceOfferingId\": \"{{serviceId}}\",\n  \"dayOfWeek\": \"Monday\",\n  \"durationMinutes\": 60\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/custom-durations"
+          }
+        },
+        {
+          "name": "3.2 Upsert Same Day Duration (Monday = 45 -> 200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Updated same ID', () => pm.expect(json.data.id).to.eql(pm.collectionVariables.get('mondayDurationId')));",
+                  "pm.test('Duration updated to 45', () => pm.expect(json.data.durationMinutes).to.eql(45));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serviceOfferingId\": \"{{serviceId}}\",\n  \"dayOfWeek\": \"Monday\",\n  \"durationMinutes\": 45\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/custom-durations"
+          }
+        },
+        {
+          "name": "3.2b Reset Monday Duration Back to 60",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serviceOfferingId\": \"{{serviceId}}\",\n  \"dayOfWeek\": \"Monday\",\n  \"durationMinutes\": 60\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/custom-durations"
+          }
+        },
+        {
+          "name": "3.3 Create General Custom Duration (dayOfWeek = null)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('generalDurationId', json.data.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serviceOfferingId\": \"{{serviceId}}\",\n  \"dayOfWeek\": null,\n  \"durationMinutes\": 30\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/custom-durations"
+          }
+        },
+        {
+          "name": "3.4 Get Custom Durations",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('2 custom durations returned', () => pm.expect(pm.response.json().data.length).to.eql(2));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/providers/schedule/custom-durations?serviceOfferingId={{serviceId}}"
+          }
+        },
+        {
+          "name": "3.5a [Negative] Unknown ServiceOfferingId (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 404 Not Found', () => pm.response.to.have.status(404));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serviceOfferingId\": \"00000000-0000-0000-0000-000000000001\",\n  \"dayOfWeek\": \"Monday\",\n  \"durationMinutes\": 30\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/custom-durations"
+          }
+        },
+        {
+          "name": "3.5b [Negative] Customer Role Blocked (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403 Forbidden', () => pm.response.to.have.status(403));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{customerToken}}", "type": "string" }]
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/providers/schedule/working-days"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Blocked Days",
+      "item": [
+        {
+          "name": "4.1 Create Partial-Day Block (2026-12-06)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('partialBlockId', json.data.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"blockedDate\": \"2026-12-06\",\n  \"isFullDay\": false,\n  \"startTime\": \"10:00\",\n  \"endTime\": \"11:00\",\n  \"reason\": \"Personal appointment\"\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/blocked-days"
+          }
+        },
+        {
+          "name": "4.2 Create Full-Day Block (2026-12-08)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('fullBlockId', json.data.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"blockedDate\": \"2026-12-08\",\n  \"isFullDay\": true,\n  \"reason\": \"Annual holiday\"\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/blocked-days"
+          }
+        },
+        {
+          "name": "4.3 Get Blocked Days (Filtered)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('2 blocked days returned', () => pm.expect(pm.response.json().data.length).to.eql(2));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/providers/schedule/blocked-days?from=2026-12-01&to=2026-12-31"
+          }
+        },
+        {
+          "name": "4.4 Update Partial Block (10:00 - 10:30)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('EndTime updated to 10:30:00', () => pm.expect(pm.response.json().data.endTime).to.eql('10:30:00'));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"blockedDate\": \"2026-12-06\",\n  \"isFullDay\": false,\n  \"startTime\": \"10:00\",\n  \"endTime\": \"10:30\",\n  \"reason\": \"Short break\"\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/blocked-days/{{partialBlockId}}"
+          }
+        },
+        {
+          "name": "4.5a [Negative] Overlapping Partial Block (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 409 Conflict', () => pm.response.to.have.status(409));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"blockedDate\": \"2026-12-06\",\n  \"isFullDay\": false,\n  \"startTime\": \"10:15\",\n  \"endTime\": \"11:00\"\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/blocked-days"
+          }
+        },
+        {
+          "name": "4.5b [Negative] Full-Day Block on Partial Date (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 409 Conflict', () => pm.response.to.have.status(409));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"blockedDate\": \"2026-12-06\",\n  \"isFullDay\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/blocked-days"
+          }
+        },
+        {
+          "name": "4.5c [Negative] Partial Block on Full-Day Date (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 409 Conflict', () => pm.response.to.have.status(409));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"blockedDate\": \"2026-12-08\",\n  \"isFullDay\": false,\n  \"startTime\": \"09:00\",\n  \"endTime\": \"10:00\"\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/blocked-days"
+          }
+        },
+        {
+          "name": "4.5d [Negative] Partial Block Missing Times (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400 Bad Request', () => pm.response.to.have.status(400));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"blockedDate\": \"2026-12-09\",\n  \"isFullDay\": false\n}"
+            },
+            "url": "{{baseUrl}}/api/providers/schedule/blocked-days"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Availability & Cleanup Verification",
+      "item": [
+        {
+          "name": "5.1 Get Full Schedule Overview",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Overview counts match', () => {",
+                  "  pm.expect(d.workingDays.length).to.eql(4);",
+                  "  pm.expect(d.customDurations.length).to.eql(2);",
+                  "  pm.expect(d.blockedDays.length).to.eql(2);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/providers/schedule"
+          }
+        },
+        {
+          "name": "5.2a Check Sunday 2026-12-06 Availability (Multi-shift + Partial Block)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('7 open slots (10:00-10:30 blocked)', () => {",
+                  "  pm.expect(j.isAvailable).to.eql(true);",
+                  "  pm.expect(j.effectiveDurationMinutes).to.eql(30);",
+                  "  pm.expect(j.slots.length).to.eql(7);",
+                  "  pm.expect(j.slots.some(s => s.startTime === '10:00:00')).to.eql(false);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/services/{{serviceId}}/availability?date=2026-12-06"
+          }
+        },
+        {
+          "name": "5.2b Check Monday 2026-12-07 Availability (60-min Custom Duration)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('2 slots of 60 minutes', () => {",
+                  "  pm.expect(j.isAvailable).to.eql(true);",
+                  "  pm.expect(j.effectiveDurationMinutes).to.eql(60);",
+                  "  pm.expect(j.slots.length).to.eql(2);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/services/{{serviceId}}/availability?date=2026-12-07"
+          }
+        },
+        {
+          "name": "5.2c Check Tuesday 2026-12-08 Availability (Full-Day Block)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('Unavailable', () => pm.expect(j.isAvailable).to.eql(false));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/services/{{serviceId}}/availability?date=2026-12-08"
+          }
+        },
+        {
+          "name": "5.2d Check Friday 2026-12-11 Availability (Off Day)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('Unavailable', () => pm.expect(j.isAvailable).to.eql(false));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/services/{{serviceId}}/availability?date=2026-12-11"
+          }
+        },
+        {
+          "name": "5.3 Check Date Range (2026-12-06 to 2026-12-11)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('6 days returned', () => pm.expect(pm.response.json().length).to.eql(6));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/services/{{serviceId}}/availability?startDate=2026-12-06&endDate=2026-12-11"
+          }
+        },
+        {
+          "name": "6.1 Delete Full-Day Block (Tuesday)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/providers/schedule/blocked-days/{{fullBlockId}}"
+          }
+        },
+        {
+          "name": "6.1b Re-check Tuesday 2026-12-08 (Now Available)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('4 slots available', () => {",
+                  "  pm.expect(j.isAvailable).to.eql(true);",
+                  "  pm.expect(j.slots.length).to.eql(4);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/services/{{serviceId}}/availability?date=2026-12-08"
+          }
+        },
+        {
+          "name": "6.2 Delete Monday Custom Duration",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/providers/schedule/custom-durations/{{mondayDurationId}}"
+          }
+        },
+        {
+          "name": "6.2b Re-check Monday 2026-12-07 (Falls back to 30 min)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('Duration is 30 min with 4 slots', () => {",
+                  "  pm.expect(j.effectiveDurationMinutes).to.eql(30);",
+                  "  pm.expect(j.slots.length).to.eql(4);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/services/{{serviceId}}/availability?date=2026-12-07"
+          }
+        },
+        {
+          "name": "6.3 Delete Working Day (Tuesday)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/providers/schedule/working-days/Tuesday"
+          }
+        },
+        {
+          "name": "6.3b [Negative] Delete Tuesday Again (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 404 Not Found', () => pm.response.to.have.status(404));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }]
+            },
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/providers/schedule/working-days/Tuesday"
+          }
+        }
+      ]
+    }
+  ]
+}

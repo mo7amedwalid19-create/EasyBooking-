@@ -39,8 +39,12 @@ public class ServiceProviderProfileConfiguration : IEntityTypeConfiguration<Serv
                .HasDefaultValue(ProviderApprovalStatus.Pending);
 
         builder.HasOne(p => p.User)
-               .WithMany()
-               .HasForeignKey(p => p.UserId)
+               .WithOne(u => u.ProviderProfile)
+               .HasForeignKey<ServiceProviderProfile>(p => p.UserId)
                .OnDelete(DeleteBehavior.Cascade);
+        builder.HasMany(p => p.ProviderBookings)
+        .WithOne(b => b.ServiceProviderProfile)
+        .HasForeignKey(b => b.ServiceProviderProfileId)
+        .OnDelete(DeleteBehavior.Restrict);
     }
 }

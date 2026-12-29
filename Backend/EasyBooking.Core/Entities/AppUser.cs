@@ -13,7 +13,7 @@ namespace EasyBooking.Core.Entities
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         // Navigation Properties
-        public ProviderProfile? ProviderProfile { get; set; }
+        public ServiceProviderProfile? ProviderProfile { get; set; }
         public ICollection<Booking> CustomerBookings { get; set; } = new List<Booking>();
     }
 }

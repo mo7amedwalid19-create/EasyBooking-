@@ -1,7 +1,6 @@
 ﻿using EasyBooking.Services.DTOs.Providers;
 using EasyBooking.Core.Entities;
 using EasyBooking.Core.Enums;
-using EasyBooking.Services.DTOs.Providers;
 using EasyBooking.Services.Interfaces.Repository;
 using EasyBooking.Services.Interfaces.Services;
  

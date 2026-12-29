@@ -19,7 +19,10 @@ namespace EasyBooking.Core.Entities
         public string CustomerId { get; set; } = string.Empty;
         public AppUser Customer { get; set; } = null!;
 
-        public int ProviderProfileId { get; set; }
-        public ProviderProfile ProviderProfile { get; set; } = null!;
+        
+        public Guid ServiceProviderProfileId { get; set; }
+        public ServiceProviderProfile ServiceProviderProfile { get; set; } = null!;
+        public Guid ServiceOfferingId { get; set; }
+        public ServiceOffering ServiceOffering { get; set; } = null!;
     }
 }

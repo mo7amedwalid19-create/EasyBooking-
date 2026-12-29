@@ -117,8 +117,11 @@ namespace EasyBooking.Infrastructure.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<int>("ProviderProfileId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("ServiceOfferingId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ServiceProviderProfileId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
@@ -127,60 +130,171 @@ namespace EasyBooking.Infrastructure.Migrations
 
                     b.HasIndex("CustomerId");
 
-                    b.HasIndex("ProviderProfileId");
+                    b.HasIndex("ServiceOfferingId");
+
+                    b.HasIndex("ServiceProviderProfileId");
 
                     b.ToTable("Bookings");
                 });
 
-            modelBuilder.Entity("EasyBooking.Core.Entities.ProviderProfile", b =>
+            modelBuilder.Entity("EasyBooking.Core.Entities.ProviderBlockedDay", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("uniqueidentifier");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<DateOnly>("BlockedDate")
+                        .HasColumnType("date");
 
-                    b.Property<string>("Bio")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
+                    b.Property<TimeOnly?>("EndTime")
+                        .HasColumnType("time");
 
-                    b.Property<int>("Category")
-                        .HasColumnType("int");
-
-                    b.Property<string>("City")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<decimal>("HourlyRate")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<bool>("IsApproved")
+                    b.Property<bool>("IsFullDay")
                         .HasColumnType("bit");
 
-                    b.Property<string>("Region")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                    b.Property<string>("Reason")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
-                    b.Property<string>("Specialty")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                    b.Property<Guid>("ServiceProviderId")
+                        .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                    b.Property<TimeOnly?>("StartTime")
+                        .HasColumnType("time");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId")
+                    b.HasIndex("ServiceProviderId", "BlockedDate");
+
+                    b.ToTable("ProviderBlockedDays", (string)null);
+                });
+
+            modelBuilder.Entity("EasyBooking.Core.Entities.ProviderWorkingDay", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("DayOfWeek")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DefaultSlotDurationMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<TimeOnly>("EndTime")
+                        .HasColumnType("time");
+
+                    b.Property<bool>("IsWorkingDay")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("ServiceProviderId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<TimeOnly>("StartTime")
+                        .HasColumnType("time");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServiceProviderId", "DayOfWeek")
                         .IsUnique();
 
-                    b.HasIndex("IsApproved", "Category", "City", "Region");
+                    b.ToTable("ProviderWorkingDays", (string)null);
+                });
 
-                    b.ToTable("ProviderProfiles");
+            modelBuilder.Entity("EasyBooking.Core.Entities.ProviderWorkingHour", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<TimeOnly>("EndTime")
+                        .HasColumnType("time");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("ProviderWorkingDayId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<TimeOnly>("StartTime")
+                        .HasColumnType("time");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProviderWorkingDayId");
+
+                    b.ToTable("ProviderWorkingHours", (string)null);
+                });
+
+            modelBuilder.Entity("EasyBooking.Core.Entities.ServiceCustomDuration", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("DayOfWeek")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DurationMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("ServiceOfferingId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ServiceProviderId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServiceProviderId");
+
+                    b.HasIndex("ServiceOfferingId", "ServiceProviderId", "DayOfWeek")
+                        .IsUnique()
+                        .HasFilter("[DayOfWeek] IS NOT NULL");
+
+                    b.ToTable("ServiceCustomDurations", (string)null);
+                });
+
+            modelBuilder.Entity("EasyBooking.Core.Entities.ServiceOffering", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int>("DurationMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("ServiceProviderId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServiceProviderId");
+
+                    b.ToTable("ServiceOfferings");
                 });
 
             modelBuilder.Entity("EasyBooking.Core.Entities.ServiceProviderProfile", b =>
@@ -380,33 +494,93 @@ namespace EasyBooking.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("EasyBooking.Core.Entities.ProviderProfile", "ProviderProfile")
+                    b.HasOne("EasyBooking.Core.Entities.ServiceOffering", "ServiceOffering")
+                        .WithMany()
+                        .HasForeignKey("ServiceOfferingId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EasyBooking.Core.Entities.ServiceProviderProfile", "ServiceProviderProfile")
                         .WithMany("ProviderBookings")
-                        .HasForeignKey("ProviderProfileId")
+                        .HasForeignKey("ServiceProviderProfileId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Customer");
 
-                    b.Navigation("ProviderProfile");
+                    b.Navigation("ServiceOffering");
+
+                    b.Navigation("ServiceProviderProfile");
                 });
 
-            modelBuilder.Entity("EasyBooking.Core.Entities.ProviderProfile", b =>
+            modelBuilder.Entity("EasyBooking.Core.Entities.ProviderBlockedDay", b =>
                 {
-                    b.HasOne("EasyBooking.Core.Entities.AppUser", "User")
-                        .WithOne("ProviderProfile")
-                        .HasForeignKey("EasyBooking.Core.Entities.ProviderProfile", "UserId")
+                    b.HasOne("EasyBooking.Core.Entities.ServiceProviderProfile", "ServiceProvider")
+                        .WithMany()
+                        .HasForeignKey("ServiceProviderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("User");
+                    b.Navigation("ServiceProvider");
+                });
+
+            modelBuilder.Entity("EasyBooking.Core.Entities.ProviderWorkingDay", b =>
+                {
+                    b.HasOne("EasyBooking.Core.Entities.ServiceProviderProfile", "ServiceProvider")
+                        .WithMany()
+                        .HasForeignKey("ServiceProviderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ServiceProvider");
+                });
+
+            modelBuilder.Entity("EasyBooking.Core.Entities.ProviderWorkingHour", b =>
+                {
+                    b.HasOne("EasyBooking.Core.Entities.ProviderWorkingDay", "ProviderWorkingDay")
+                        .WithMany("WorkingHours")
+                        .HasForeignKey("ProviderWorkingDayId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ProviderWorkingDay");
+                });
+
+            modelBuilder.Entity("EasyBooking.Core.Entities.ServiceCustomDuration", b =>
+                {
+                    b.HasOne("EasyBooking.Core.Entities.ServiceOffering", "ServiceOffering")
+                        .WithMany()
+                        .HasForeignKey("ServiceOfferingId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("EasyBooking.Core.Entities.ServiceProviderProfile", "ServiceProvider")
+                        .WithMany()
+                        .HasForeignKey("ServiceProviderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ServiceOffering");
+
+                    b.Navigation("ServiceProvider");
+                });
+
+            modelBuilder.Entity("EasyBooking.Core.Entities.ServiceOffering", b =>
+                {
+                    b.HasOne("EasyBooking.Core.Entities.ServiceProviderProfile", "ServiceProvider")
+                        .WithMany("ServiceOfferings")
+                        .HasForeignKey("ServiceProviderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ServiceProvider");
                 });
 
             modelBuilder.Entity("EasyBooking.Core.Entities.ServiceProviderProfile", b =>
                 {
                     b.HasOne("EasyBooking.Core.Entities.AppUser", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
+                        .WithOne("ProviderProfile")
+                        .HasForeignKey("EasyBooking.Core.Entities.ServiceProviderProfile", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -471,9 +645,16 @@ namespace EasyBooking.Infrastructure.Migrations
                     b.Navigation("ProviderProfile");
                 });
 
-            modelBuilder.Entity("EasyBooking.Core.Entities.ProviderProfile", b =>
+            modelBuilder.Entity("EasyBooking.Core.Entities.ProviderWorkingDay", b =>
+                {
+                    b.Navigation("WorkingHours");
+                });
+
+            modelBuilder.Entity("EasyBooking.Core.Entities.ServiceProviderProfile", b =>
                 {
                     b.Navigation("ProviderBookings");
+
+                    b.Navigation("ServiceOfferings");
                 });
 #pragma warning restore 612, 618
         }
